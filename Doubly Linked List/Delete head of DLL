@@ -1,0 +1,47 @@
+## 879. Delete Head of Doubly Linked List
+
+Given the head of a doubly linked list, remove the first node (head) of the linked list and return the head of the modified list.
+
+### Examples
+
+**Example 1:**
+- Input: `doublyLinkedList = [1, 2, 3]`
+- Output: `[2, 3]`
+
+**Explanation:** The node with value `1` is removed, and the next node becomes the new head.
+
+**Example 2:**
+- Input: `doublyLinkedList = [7]`
+- Output: `[]`
+
+**Explanation:** The only node in the list is removed, resulting in an empty list. The head becomes `null`.
+
+### Approach
+- If the list is empty, return `null`.
+- Store the next node of the current head.
+- Update the new head's `prev` pointer to `null`, if the new head exists.
+- Return the updated head.
+
+**Time Complexity:** O(1) – Deleting the head requires only pointer updates.
+
+**Space Complexity:** O(1) – No extra auxiliary space is used.
+
+###Solution
+
+class Solution {
+    public ListNode deleteHead(ListNode head) {
+        // Edge case: If the list is empty or has only one node
+        if (head == null || head.next == null) {
+            return null;
+        }
+        
+        // Move head to the next node
+        ListNode newHead = head.next;
+        
+        // Disconnect the new head from the old head
+        newHead.prev = null;
+        head.next = null;
+        
+        return newHead;
+    }
+}
