@@ -1,0 +1,62 @@
+## 2. Add Two Numbers
+
+You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each node contains a single digit.
+
+Add the two numbers and return the sum as a linked list, also represented in reverse order.
+
+### Examples
+
+**Example 1:**
+- Input: `l1 = [2, 4, 3], l2 = [5, 6, 4]`
+- Output: `[7, 0, 8]`
+
+**Explanation:** The numbers represent 342 and 465. Their sum is 807, which is returned as `[7, 0, 8]`.
+
+**Example 2:**
+- Input: `l1 = [0], l2 = [0]`
+- Output: `[0]`
+
+**Example 3:**
+- Input: `l1 = [9, 9, 9, 9, 9, 9, 9], l2 = [9, 9, 9, 9]`
+- Output: `[8, 9, 9, 9, 0, 0, 0, 1]`
+
+### Approach
+- Initialize a dummy node to simplify the construction of the result linked list.
+- Use two pointers to traverse both linked lists.
+- Add the corresponding digits along with the carry from the previous addition.
+- Calculate the current digit using `sum % 10` and update the carry using `sum / 10`.
+- Create a new node with the calculated digit and attach it to the result list.
+- Continue until both lists are completely traversed and no carry remains.
+- Return `dummy.next` as the head of the resultant linked list.
+
+**Time Complexity:** O(max(n, m)) – Traversing both linked lists to add the corresponding digits.
+
+**Space Complexity:** O(max(n, m)) – Creating a new linked list to store the sum.
+
+### Solution
+
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+         ListNode dummy = new ListNode(0);
+        ListNode current = dummy;
+        int carry = 0;
+
+        while (l1 != null || l2 != null || carry != 0) {
+            
+            int val1 = (l1 != null) ? l1.val : 0;
+            int val2 = (l2 != null) ? l2.val : 0;
+
+            int sum = val1 + val2 + carry;
+
+            carry = sum / 10;
+            current.next = new ListNode(sum % 10);
+
+            current = current.next;
+
+            if (l1 != null) l1 = l1.next;
+            if (l2 != null) l2 = l2.next;
+        }
+
+        return dummy.next;
+    }
+}
