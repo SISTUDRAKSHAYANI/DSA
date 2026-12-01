@@ -1,0 +1,58 @@
+## 19. Remove Nth Node From End of List
+
+Given the head of a singly linked list and an integer `n`, remove the nth node from the end of the list and return the head of the modified list.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 2, 3, 4, 5], n = 2`
+- Output: `[1, 2, 3, 5]`
+
+**Explanation:** The 2nd node from the end, which is `4`, is removed from the list.
+
+**Example 2:**
+- Input: `head = [1], n = 1`
+- Output: `[]`
+
+**Explanation:** The only node in the list is removed, resulting in an empty list.
+
+**Example 3:**
+- Input: `head = [1, 2], n = 1`
+- Output: `[1]`
+
+**Explanation:** The last node of the list is removed.
+
+### Approach
+- Use two pointers, `fast` and `slow`, along with a dummy node to handle edge cases such as removing the head.
+- Move the `fast` pointer n steps ahead.
+- Move both pointers simultaneously until `fast` reaches the end of the list.
+- The `slow` pointer will be positioned just before the node to be removed.
+- Update the `next` pointer of `slow` to skip the nth node from the end.
+- Return `dummy.next` as the head of the modified list.
+
+**Time Complexity:** O(n) – Traversing the linked list using two pointers.
+
+**Space Complexity:** O(1) – Using only a constant number of pointers.
+
+
+###Solution
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode fast = head;
+        for(int i=0;i<n;i++)
+        {
+            fast=fast.next;
+        }
+        ListNode slow=head;
+        if(fast==null) return head.next;
+        while(fast.next != null)
+        {
+            slow=slow.next;
+            fast=fast.next;
+        }
+        slow.next=slow.next.next;
+        return head;
+    }
+}
+
