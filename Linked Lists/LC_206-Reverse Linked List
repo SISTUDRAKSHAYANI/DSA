@@ -1,0 +1,46 @@
+## 206. Reverse Linked List
+
+Given the head of a singly linked list, reverse the list and return the head of the reversed linked list.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 2, 3, 4, 5]`
+- Output: `[5, 4, 3, 2, 1]`
+
+**Explanation:** The linked list is reversed, so the last node becomes the new head and the links between the nodes are reversed.
+
+**Example 2:**
+- Input: `head = [1, 2]`
+- Output: `[2, 1]`
+
+**Example 3:**
+- Input: `head = []`
+- Output: `[]`
+
+### Approach
+- Initialize three pointers: `prev = null`, `curr = head`, and `next = null`.
+- Traverse the linked list using the `curr` pointer.
+- Store the next node of `curr` in `next` to avoid losing the remaining list.
+- Reverse the link by pointing `curr.next` to `prev`.
+- Move `prev` to `curr` and `curr` to `next`.
+- Repeat until all nodes are reversed.
+- Return `prev` as the new head of the reversed linked list.
+
+**Time Complexity:** O(n) – Each node is visited exactly once.
+
+**Space Complexity:** O(1) – Reversing the links using only a constant number of pointers.
+
+
+###Solution
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        if(head==null || head.next == null) return head;
+        ListNode newHead=reverseList(head.next);
+        ListNode front = head.next;
+        front.next = head;
+        head.next = null;
+        return newHead;
+    }
+}
