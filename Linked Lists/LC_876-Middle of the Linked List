@@ -1,0 +1,47 @@
+## 876. Middle of the Linked List
+
+Given the head of a singly linked list, return the middle node of the linked list.
+
+If there are two middle nodes, return the second middle node.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 2, 3, 4, 5]`
+- Output: `[3, 4, 5]`
+
+**Explanation:** The middle node is `3`, so the linked list starting from that node is returned.
+
+**Example 2:**
+- Input: `head = [1, 2, 3, 4, 5, 6]`
+- Output: `[4, 5, 6]`
+
+**Explanation:** There are two middle nodes, `3` and `4`. The second middle node, `4`, is returned.
+
+### Approach
+- Initialize two pointers, `slow` and `fast`, both pointing to the head.
+- Move the `slow` pointer one step at a time.
+- Move the `fast` pointer two steps at a time.
+- Continue until the `fast` pointer reaches the end of the list or becomes `null`.
+- The `slow` pointer will point to the middle node.
+- Return `slow`.
+
+**Time Complexity:** O(n) – Traversing the linked list using two pointers.
+
+**Space Complexity:** O(1) – Using only two pointers without extra space.
+
+
+###Solution
+
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast != null && fast.next != null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        return slow;
+    }
+}
