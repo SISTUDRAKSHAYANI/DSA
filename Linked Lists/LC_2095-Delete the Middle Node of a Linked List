@@ -1,0 +1,57 @@
+## 2095. Delete the Middle Node of a Linked List
+
+Given the head of a singly linked list, delete the middle node and return the head of the modified linked list.
+
+The middle node is defined as the node at index `⌊n / 2⌋` using 0-based indexing, where `n` is the number of nodes in the list.
+
+If the list contains only one node, return `null`.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 3, 4, 7, 1, 2, 6]`
+- Output: `[1, 3, 4, 1, 2, 6]`
+
+**Explanation:** The middle node with value `7` is deleted.
+
+**Example 2:**
+- Input: `head = [1, 2, 3, 4]`
+- Output: `[1, 2, 4]`
+
+**Explanation:** The middle node with value `3` is deleted.
+
+**Example 3:**
+- Input: `head = [2, 1]`
+- Output: `[2]`
+
+**Explanation:** The middle node with value `1` is deleted.
+
+### Approach
+- If the list is empty or contains only one node, return `null`.
+- Initialize two pointers, `slow` and `fast`, at the head.
+- Use the slow and fast pointer technique to find the middle node.
+- Maintain a `prev` pointer to track the node before the middle node.
+- Once the middle node is reached, update `prev.next` to `slow.next` to remove the middle node.
+- Return the original head.
+
+**Time Complexity:** O(n) – Traversing the linked list using the slow and fast pointer technique.
+
+**Space Complexity:** O(1) – Using only a constant number of pointers.
+
+
+###Solution
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if(head==null ||  head.next==null) return null;
+        ListNode slow = head;
+        ListNode fast = head.next.next;
+        while(fast != null && fast.next != null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        slow.next=slow.next.next;
+        return head;
+    }
+}
