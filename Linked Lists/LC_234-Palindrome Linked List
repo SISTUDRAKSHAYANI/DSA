@@ -1,0 +1,73 @@
+## 234. Palindrome Linked List
+
+Given the head of a singly linked list, return `true` if the linked list is a palindrome or `false` otherwise.
+
+A linked list is a palindrome if its elements read the same forward and backward.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 2, 2, 1]`
+- Output: `true`
+
+**Explanation:** The linked list reads the same forward and backward.
+
+**Example 2:**
+- Input: `head = [1, 2]`
+- Output: `false`
+
+**Explanation:** The elements are different when read forward and backward.
+
+### Approach
+- Find the middle of the linked list using the slow and fast pointer technique.
+- Reverse the second half of the linked list.
+- Compare the first half with the reversed second half node by node.
+- If all corresponding values match, the linked list is a palindrome.
+- If any values differ, return `false`.
+- Return `true` if the comparison is successful.
+
+**Time Complexity:** O(n) – Finding the middle, reversing the second half, and comparing the nodes.
+
+**Space Complexity:** O(1) – Reversing the second half in place without using extra data structures.
+
+###Solution
+
+class Solution {
+     public ListNode reverseList(ListNode head) {
+        ListNode prev=null;
+        ListNode temp = head;
+        ListNode front = null;
+        while(temp != null)
+        {
+           front = temp.next;
+           temp.next = prev;
+           prev = temp;
+           temp = front;
+        }
+        return prev;
+    }
+    public boolean isPalindrome(ListNode head) {
+        ListNode slow=head;
+        ListNode fast = head;
+        while(fast.next!=null && fast.next.next != null)
+        {
+            slow=slow.next;
+            fast = fast.next.next;
+        }
+        ListNode newHead = reverseList(slow.next);
+        ListNode first = head;
+        ListNode second = newHead;
+        while(second != null)
+        {
+            if(first.val != second.val)
+            {
+                reverseList(newHead);
+                return false;
+            }
+            first=first.next;
+            second=second.next;
+        }
+        reverseList(newHead);
+        return true;
+    }
+}
