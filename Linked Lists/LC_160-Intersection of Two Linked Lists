@@ -1,0 +1,58 @@
+## 160. Intersection of Two Linked Lists
+
+Given the heads of two singly linked lists, `headA` and `headB`, return the node at which the two linked lists intersect. If the two linked lists do not intersect, return `null`.
+
+The intersection is based on node references, not node values. Both linked lists share the same node from the intersection point onwards.
+
+### Examples
+
+**Example 1:**
+- Input: `intersectVal = 8, listA = [4, 1, 8, 4, 5], listB = [5, 6, 1, 8, 4, 5]`
+- Output: `Intersected at '8'`
+
+**Explanation:** Both linked lists intersect at the node with value `8`.
+
+**Example 2:**
+- Input: `intersectVal = 2, listA = [1, 9, 1, 2, 4], listB = [3, 2, 4]`
+- Output: `Intersected at '2'`
+
+**Explanation:** Both linked lists intersect at the node with value `2`.
+
+**Example 3:**
+- Input: `intersectVal = 0, listA = [2, 6, 4], listB = [1, 5]`
+- Output: `No intersection`
+
+**Explanation:** The two linked lists do not share any common node.
+
+### Approach
+- Initialize two pointers, `pA` and `pB`, at the heads of the two linked lists.
+- Traverse both lists simultaneously, moving each pointer one node at a time.
+- When a pointer reaches the end of its list, redirect it to the head of the other list.
+- Continue until both pointers meet at the same node or both become `null`.
+- If they meet at a node, return that node as the intersection point.
+- If both become `null`, return `null` because there is no intersection.
+
+**Time Complexity:** O(m + n) – Each pointer traverses both linked lists at most once.
+
+**Space Complexity:** O(1) – Only two pointers are used without extra space.
+
+
+###Solution
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        if(headA==null || headB==null) return null;
+        ListNode t1=headA;
+        ListNode t2=headB;
+        while(t1 != t2)
+        {
+            t1=t1.next;
+            t2=t2.next;
+            if(t1==t2) return t1;
+            if(t1==null) t1=headB;
+            if(t2==null) t2=headA;
+        }
+        return t1;
+    }
+}
+
