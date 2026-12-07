@@ -1,0 +1,54 @@
+## 141. Linked List Cycle
+
+Given the head of a singly linked list, determine if the linked list contains a cycle. A cycle exists if a node in the linked list can be reached again by continuously following the `next` pointer.
+
+Return `true` if there is a cycle in the linked list; otherwise, return `false`.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [3, 2, 0, -4], pos = 1`
+- Output: `true`
+
+**Explanation:** The tail node connects back to the node at index `1`, forming a cycle.
+
+**Example 2:**
+- Input: `head = [1, 2], pos = 0`
+- Output: `true`
+
+**Explanation:** The last node connects back to the first node, forming a cycle.
+
+**Example 3:**
+- Input: `head = [1], pos = -1`
+- Output: `false`
+
+**Explanation:** The linked list does not contain a cycle.
+
+### Approach
+- Initialize two pointers, `slow` and `fast`, both pointing to the head.
+- Move the `slow` pointer one step at a time and the `fast` pointer two steps at a time.
+- If a cycle exists, both pointers will eventually meet at the same node.
+- If the `fast` pointer or its next pointer becomes `null`, the list has no cycle.
+- Return `true` if both pointers meet; otherwise, return `false`.
+
+**Time Complexity:** O(n) – Each node is visited at most a constant number of times.
+
+**Space Complexity:** O(1) – Only two pointers are used without extra space.
+
+
+###Solution
+
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+        while(fast != null && fast.next != null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow == fast) return true;
+        }
+        return false;
+    }
+}
