@@ -1,0 +1,63 @@
+## 142. Linked List Cycle II
+
+Given the head of a singly linked list, return the node where the cycle begins. If there is no cycle, return `null`.
+
+A cycle exists in a linked list if a node can be reached again by continuously following the `next` pointer.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [3, 2, 0, -4], pos = 1`
+- Output: `tail connects to node index 1`
+
+**Explanation:** The last node connects back to the node at index `1`, forming a cycle that begins at the node with value `2`.
+
+**Example 2:**
+- Input: `head = [1, 2], pos = 0`
+- Output: `tail connects to node index 0`
+
+**Explanation:** The last node connects back to the first node, so the cycle begins at the node with value `1`.
+
+**Example 3:**
+- Input: `head = [1], pos = -1`
+- Output: `no cycle`
+
+**Explanation:** The linked list does not contain a cycle, so `null` is returned.
+
+### Approach
+- Initialize two pointers, `slow` and `fast`, both pointing to the head.
+- Move the `slow` pointer one step at a time and the `fast` pointer two steps at a time.
+- If the pointers meet, a cycle exists.
+- Move the `slow` pointer back to the head while keeping the `fast` pointer at the meeting point.
+- Move both pointers one step at a time until they meet again.
+- The meeting node is the starting point of the cycle.
+- If the `fast` pointer or its next pointer becomes `null`, return `null` because no cycle exists.
+
+**Time Complexity:** O(n) – Traversing the linked list to detect the cycle and find its starting point.
+
+**Space Complexity:** O(1) – Using only two pointers without extra space.
+
+###Solution
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+        while(fast != null && fast.next != null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast)
+            {
+                slow=head;
+                while(slow!=fast)
+                {
+                    slow=slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+}
