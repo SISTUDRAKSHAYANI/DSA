@@ -1,0 +1,97 @@
+## 25. Reverse Nodes in k-Group
+
+Given the head of a singly linked list, reverse the nodes of the list `k` at a time and return the modified list.
+
+If the number of nodes is not a multiple of `k`, the remaining nodes at the end should remain in their original order.
+
+Only the node links should be changed; the node values must not be modified.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 2, 3, 4, 5], k = 2`
+- Output: `[2, 1, 4, 3, 5]`
+
+**Explanation:** The nodes are reversed in groups of 2. The remaining node `5` stays unchanged.
+
+**Example 2:**
+- Input: `head = [1, 2, 3, 4, 5], k = 3`
+- Output: `[3, 2, 1, 4, 5]`
+
+**Explanation:** The first three nodes are reversed, while the remaining two nodes stay in their original order.
+
+### Approach
+- Create a dummy node pointing to the head to simplify handling the first group.
+- Use a pointer to identify the beginning of each group.
+- Check whether at least `k` nodes are available before reversing the group.
+- Reverse the next `k` nodes by changing their `next` pointers.
+- Connect the reversed group with the previous part of the list.
+- Move to the next group and repeat the process.
+- If fewer than `k` nodes remain, leave them unchanged.
+- Return `dummy.next` as the new head.
+
+**Time Complexity:** O(n) – Each node is visited and processed a constant number of times.
+
+**Space Complexity:** O(1) – Reversing the links in place using a constant number of pointers.
+
+
+###Solution
+
+
+class Solution {
+    public ListNode findkthnode(ListNode temp, int k) {
+        k -= 1;
+
+        while (temp != null && k > 0) {
+            k--;
+            temp = temp.next;
+        }
+
+        return temp;
+    }
+
+    public void reverse(ListNode head) {
+        ListNode prev = null;
+        ListNode temp = head;
+
+        while (temp != null) {
+            ListNode front = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = front;
+        }
+    }
+
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode temp = head;
+        ListNode prevNode = null;
+
+        while (temp != null) {
+            ListNode kthNode = findkthnode(temp, k);
+
+            if (kthNode == null) {
+                if (prevNode != null) {
+                    prevNode.next = temp;
+                }
+                break;
+            }
+
+            ListNode nextNode = kthNode.next;
+            kthNode.next = null;
+
+            reverse(temp);
+
+            if (temp == head) {
+                head = kthNode;
+            } else {
+                prevNode.next = kthNode;
+            }
+
+            prevNode = temp;
+            temp = nextNode;
+        }
+
+        return head;
+    }
+}
+
