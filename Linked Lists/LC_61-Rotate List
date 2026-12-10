@@ -1,0 +1,68 @@
+## 61. Rotate List
+
+Given the head of a singly linked list, rotate the list to the right by `k` places and return the modified list.
+
+Each rotation moves the last node of the list to the front.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [1, 2, 3, 4, 5], k = 2`
+- Output: `[4, 5, 1, 2, 3]`
+
+**Explanation:** The list is rotated to the right by 2 places. The last two nodes move to the beginning of the list.
+
+**Example 2:**
+- Input: `head = [0, 1, 2], k = 4`
+- Output: `[2, 0, 1]`
+
+**Explanation:** Rotating the list 4 times gives the same result as rotating it once because the list contains 3 nodes.
+
+### Approach
+- If the list is empty, contains only one node, or `k = 0`, return the head.
+- Traverse the list to calculate its length and identify the tail node.
+- Calculate the effective rotations using `k % length` to avoid unnecessary rotations.
+- If the effective rotations are zero, return the original head.
+- Connect the tail node to the head to form a circular linked list.
+- Find the new tail at position `length - (k % length)`.
+- Set the next node of the new tail as the new head.
+- Break the circular connection by setting the new tail's `next` to `null`.
+- Return the updated head.
+
+**Time Complexity:** O(n) – Traversing the linked list to find its length and the new tail.
+
+**Space Complexity:** O(1) – Using only a constant number of pointers without extra space.
+
+
+###Solution
+
+class Solution {
+    public static ListNode findnthNode(ListNode temp,int k)
+    {
+        int cnt=1;
+        while(temp!=null)
+        {
+            if(cnt==k) return temp;
+            cnt++;
+            temp=temp.next;
+        }
+        return null;
+    }
+    public ListNode rotateRight(ListNode head, int k) {
+        if(head==null || head.next==null) return head;
+        int len=1;
+        ListNode tail = head;
+        while(tail.next!=null)
+        {
+            len++;
+            tail=tail.next;
+        }
+        if(k%len==0) return head;
+        k=k%len;
+        tail.next=head;
+        ListNode newLastNode=findnthNode(head,len-k);
+        head=newLastNode.next;
+        newLastNode.next=null;
+        return head;
+    }
+}
