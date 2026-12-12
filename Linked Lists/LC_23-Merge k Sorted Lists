@@ -1,0 +1,75 @@
+## 23. Merge k Sorted Lists
+
+You are given an array of `k` linked lists, where each linked list is sorted in ascending order.
+
+Merge all the linked lists into one sorted linked list and return its head.
+
+### Examples
+
+**Example 1:**
+- Input: `lists = [[1, 4, 5], [1, 3, 4], [2, 6]]`
+- Output: `[1, 1, 2, 3, 4, 4, 5, 6]`
+
+**Explanation:** All three sorted linked lists are merged into a single sorted linked list.
+
+**Example 2:**
+- Input: `lists = []`
+- Output: `[]`
+
+**Explanation:** There are no linked lists to merge.
+
+**Example 3:**
+- Input: `lists = [[]]`
+- Output: `[]`
+
+**Explanation:** The given linked list is empty, so the result is also an empty list.
+
+### Approach
+- If the array of linked lists is empty, return `null`.
+- Use a priority queue (min heap) to store the current nodes of all non-empty linked lists based on their values.
+- Extract the node with the smallest value from the priority queue.
+- Attach the extracted node to the result linked list.
+- If the extracted node has a next node, insert that next node into the priority queue.
+- Repeat until the priority queue becomes empty.
+- Return `dummy.next` as the head of the merged sorted linked list.
+
+**Time Complexity:** O(N log k) – Each of the N nodes is processed once, and priority queue operations take O(log k), where k is the number of linked lists.
+
+**Space Complexity:** O(k) – The priority queue stores at most one node from each linked list.
+
+
+###Solution
+
+
+class Solution {
+    public ListNode mergeKLists(ListNode[] lists) {
+        ListNode head=null;
+        for(int i=0;i<lists.length;i++)
+        {
+            head=mergeTwoLists(head,lists[i]);
+        }
+        return head;
+    }
+    public ListNode mergeTwoLists(ListNode list1,ListNode list2)
+    {
+        ListNode dummyNode = new ListNode(-1);
+        ListNode res = dummyNode;
+        while(list1!=null && list2!=null)
+        {
+            if(list1.val<list2.val)
+            {
+                res.next=list1;
+                list1=list1.next;
+            }
+            else
+            {
+                res.next=list2;
+                list2=list2.next;
+            }
+            res=res.next;
+        }
+        if(list1 != null) res.next=list1;
+        else res.next=list2;
+        return dummyNode.next;
+    }
+}
