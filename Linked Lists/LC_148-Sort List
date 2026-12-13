@@ -1,0 +1,82 @@
+
+
+## 148. Sort List
+
+Given the head of a singly linked list, sort the list in ascending order and return the sorted list.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [4,2,1,3]`
+- Output: `[1,2,3,4]`
+
+**Example 2:**
+- Input: `head = [-1,5,3,4,0]`
+- Output: `[-1,-1,0,3,4,5]`
+
+**Example 3:**
+- Input: `head = []`
+- Output: `[]`
+
+### Approach: Merge Sort
+
+- Use merge sort to divide the linked list into smaller halves.
+- Find the middle node using slow and fast pointers.
+- Split the list into two separate halves.
+- Recursively sort both halves.
+- Merge the two sorted halves by comparing their node values.
+- Return the merged sorted list.
+
+### Complexity Analysis
+
+- **Time Complexity:** `O(n log n)` – The list is divided into halves, and merging takes linear time at each level.
+- **Space Complexity:** `O(log n)` – Recursion stack space used by merge sort.
+
+###Solution
+
+class Solution {
+    public ListNode findmiddle(ListNode head)
+    {
+        ListNode slow=head;
+        ListNode fast = head.next;
+        while(fast != null && fast.next !=null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        return slow;
+    }
+    public ListNode merge2(ListNode list1 , ListNode list2)
+    {
+        ListNode dummyNode = new ListNode(-1);
+        ListNode temp = dummyNode;
+        while(list1 != null && list2 != null)
+        {
+            if(list1.val < list2.val)
+            {
+                temp.next = list1;
+                temp=list1;
+                list1=list1.next;
+            }
+            else
+            {
+                temp.next = list2;
+                temp=list2;
+                list2=list2.next;
+            }
+        }
+        if(list1 != null) temp.next=list1;
+        else temp.next=list2;
+        return dummyNode.next;
+    }
+    public ListNode sortList(ListNode head) {
+        if(head == null || head.next == null) return head;
+        ListNode middle = findmiddle(head);
+        ListNode lefthead=head;
+        ListNode righthead=middle.next;
+        middle.next=null;
+        lefthead=sortList(lefthead);
+        righthead=sortList(righthead);
+        return merge2(lefthead,righthead);
+    }
+}
