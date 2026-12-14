@@ -1,0 +1,85 @@
+
+
+## 138. Copy List with Random Pointer
+
+A linked list of length `n` is given, where each node contains an additional random pointer that can point to any node in the list or `null`.
+
+Construct a **deep copy** of the linked list and return the head of the copied list.
+
+### Examples
+
+**Example 1:**
+- Input: `head = [[7,null],[13,0],[11,4],[10,2],[1,0]]`
+- Output: `[[7,null],[13,0],[11,4],[10,2],[1,0]]`
+
+**Example 2:**
+- Input: `head = [[1,1],[2,1]]`
+- Output: `[[1,1],[2,1]]`
+
+**Example 3:**
+- Input: `head = [[3,null],[3,0],[3,null]]`
+- Output: `[[3,null],[3,0],[3,null]]`
+
+### Approach: HashMap
+
+- Create a HashMap to store the mapping between original nodes and their copied nodes.
+- Traverse the original list and create a new node for each original node.
+- Store each original node as the key and its corresponding copied node as the value.
+- Traverse the list again and assign the `next` and `random` pointers using the HashMap.
+- Return the copied head.
+
+### Complexity Analysis
+
+- **Time Complexity:** `O(n)` – The list is traversed twice.
+- **Space Complexity:** `O(n)` – The HashMap stores the mapping of original nodes to copied nodes.
+
+
+
+###Solution
+
+class Solution {
+    public void insert(Node head)
+    {
+        Node temp = head;
+        while(temp != null)
+        {
+            Node copynode = new Node(temp.val);
+            copynode.next=temp.next;
+            temp.next=copynode;
+            temp=temp.next.next;
+        }
+    }
+    public void random(Node head)
+    {
+        Node temp=head;
+        while(temp!=null)
+        {
+            Node copynode=temp.next;
+            if(temp.random != null)
+            copynode.random=temp.random.next;
+            else copynode.random=null;
+            temp=temp.next.next;
+        }
+    }
+    public Node delete(Node head)
+    {
+        Node dnode=new Node(-1);
+        Node res=dnode;
+        Node temp=head;
+        while(temp != null)
+        {
+            res.next=temp.next;
+            temp.next=temp.next.next;
+            res=res.next;
+            temp=temp.next;
+        }
+        return dnode.next;
+    }
+    public Node copyRandomList(Node head) {
+        insert(head);
+        random(head);
+        return delete(head);
+    }
+}
+
+
