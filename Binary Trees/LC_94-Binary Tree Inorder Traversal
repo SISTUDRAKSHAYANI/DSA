@@ -1,0 +1,38 @@
+# 94. Binary Tree Inorder Traversal
+
+## Problem
+Given the root of a binary tree, return the inorder traversal of its nodes' values.
+
+Inorder Traversal follows the order:
+
+**Left → Root → Right**
+
+## Approach: Recursion (DFS)
+
+1. If the current node is `null`, return.
+2. Recursively traverse the left subtree.
+3. Add the current node's value to the result list.
+4. Recursively traverse the right subtree.
+5. Return the result list.
+
+## Java Solution
+
+class Solution {
+    public List<Integer> inorder(TreeNode root,List ans)
+    {
+        if(root==null) return ans;
+        inorder(root.left,ans);
+        ans.add(root.val);
+        inorder(root.right,ans);
+        return ans;
+    }
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> ans = new ArrayList<>();
+        return inorder(root,ans);
+    }
+}
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited exactly once.
+- **Space Complexity:** O(H) – Recursion stack space, where H is the height of the tree. Worst case: O(N).
+- **Auxiliary Space:** O(H), excluding the output list.
