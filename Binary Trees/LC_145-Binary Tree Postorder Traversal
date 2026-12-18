@@ -1,0 +1,39 @@
+# 145. Binary Tree Postorder Traversal
+
+## Problem
+Given the root of a binary tree, return the postorder traversal of its nodes' values.
+
+Postorder Traversal follows the order:
+
+**Left → Right → Root**
+
+## Approach: Recursion (DFS)
+
+1. If the current node is `null`, return.
+2. Recursively traverse the left subtree.
+3. Recursively traverse the right subtree.
+4. Add the current node's value to the result list.
+5. Return the result list.
+
+## Java Solution
+
+class Solution {
+    public List<Integer> postorder(TreeNode root,List ans)
+    {
+     
+        if(root==null) return ans;
+        postorder(root.left,ans);
+        postorder(root.right,ans);
+        ans.add(root.val);
+        return ans;
+    }
+    public List<Integer> postorderTraversal(TreeNode root) {
+        List<Integer> ans = new ArrayList<>();
+        return postorder(root,ans);
+    }
+}
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited exactly once.
+- **Space Complexity:** O(H) – Recursion stack space, where H is the height of the tree. Worst case: O(N).
+- **Auxiliary Space:** O(H), excluding the output list.
