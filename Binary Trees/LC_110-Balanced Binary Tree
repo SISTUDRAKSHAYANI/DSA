@@ -1,0 +1,45 @@
+# 110. Balanced Binary Tree
+
+## Problem
+Given a binary tree, determine whether it is height-balanced or not.
+
+A binary tree is height-balanced if, for every node, the height difference between its left and right subtrees is at most 1.
+
+## Approach: Recursion (DFS)
+
+1. If the current node is `null`, return `0`.
+2. Recursively calculate the height of the left subtree.
+3. Recursively calculate the height of the right subtree.
+4. Check whether the absolute difference between the left and right subtree heights is greater than 1.
+5. If the difference is greater than 1, the tree is not balanced.
+6. Recursively check whether both left and right subtrees are balanced.
+7. Return `true` only if the current node and both its subtrees are balanced.
+
+## Java Solution
+
+class Solution {
+
+    public int height(TreeNode root) {
+
+        if(root == null) return 0;
+
+        int lh = height(root.left);
+        if(lh == -1) return -1;
+
+        int rh = height(root.right);
+        if(rh == -1) return -1;
+
+        if(Math.abs(lh-rh) > 1)
+            return -1;
+
+        return 1 + Math.max(lh,rh);
+    }
+
+    public boolean isBalanced(TreeNode root) {
+        return height(root) != -1;
+    }
+}
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited once in the optimized approach.
+- **Space Complexity:** O(H) – Recursion stack space, where H is the height of the tree. Worst case: O(N).
