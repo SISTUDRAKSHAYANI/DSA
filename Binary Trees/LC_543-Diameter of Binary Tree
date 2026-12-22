@@ -1,0 +1,47 @@
+# 543. Diameter of Binary Tree
+
+## Problem
+Given the root of a binary tree, return the length of the diameter of the tree.
+
+The diameter of a binary tree is the length of the longest path between any two nodes in the tree. This path may or may not pass through the root.
+
+The length of a path is measured by the number of edges between the nodes.
+
+## Approach: Recursion (DFS)
+
+1. If the current node is `null`, return `0`.
+2. Recursively calculate the height of the left subtree.
+3. Recursively calculate the height of the right subtree.
+4. Calculate the diameter passing through the current node using `leftHeight + rightHeight`.
+5. Update the maximum diameter if the current diameter is greater than the previous maximum.
+6. Return the height of the current node using `1 + max(leftHeight, rightHeight)`.
+7. After traversing all nodes, return the maximum diameter.
+
+## Key Concept
+- **Height:** Maximum number of edges from a node to its deepest leaf (or equivalently, use node-based height consistently).
+- **Diameter:** Maximum number of edges between any two nodes.
+- The diameter passing through a node = Left Subtree Height + Right Subtree Height.
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited exactly once.
+- **Space Complexity:** O(H) – Recursion stack space, where H is the height of the tree. Worst case: O(N).
+
+###Solution
+
+class Solution {
+    int max=0;
+    public int height(TreeNode root) {
+    if(root == null) return 0;
+
+    int lh = height(root.left);
+    int rh = height(root.right);
+
+    max = Math.max(max, lh + rh);
+
+    return 1 + Math.max(lh, rh);
+  }
+    public int diameterOfBinaryTree(TreeNode root) {
+        height(root);
+        return max;
+    }
+}
