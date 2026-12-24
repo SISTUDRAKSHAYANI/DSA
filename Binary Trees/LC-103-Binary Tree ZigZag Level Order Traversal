@@ -1,0 +1,69 @@
+# 103. Binary Tree Zigzag Level Order Traversal
+
+## Problem
+Given the root of a binary tree, return the zigzag level order traversal of its nodes' values.
+
+The traversal should alternate between left-to-right and right-to-left at each level.
+
+## Approach: Breadth First Search (BFS)
+
+1. If the root is `null`, return an empty list.
+2. Create a Queue and insert the root node.
+3. Maintain a boolean variable to track the traversal direction.
+4. While the queue is not empty:
+   - Get the current queue size to determine the number of nodes at that level.
+   - Create a list to store the current level's values.
+   - Process exactly that many nodes.
+   - Add each node's value to the level list.
+   - Add its left and right children to the queue if they are not `null`.
+5. If the current direction is left-to-right, store the values in normal order.
+6. If the direction is right-to-left, store the values in reverse order.
+7. Add the level list to the final result.
+8. Alternate the traversal direction after each level.
+9. Return the final result.
+
+## Data Structures Used
+- **Queue:** To process nodes level by level (FIFO).
+- **ArrayList:** To store the values of each level.
+- **Boolean Variable:** To alternate the traversal direction.
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited once. Reversing level lists also takes O(N) total across all levels.
+- **Space Complexity:** O(N) – Queue and result list may store up to O(N) elements.
+
+###Solution
+
+class Solution {
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> out = new ArrayList<>();
+        if(root==null) return out;
+        Deque<TreeNode> dq=new ArrayDeque<>();
+        dq.offerFirst(root);
+        int level=1;
+        while(!dq.isEmpty())
+        {
+            int n=dq.size();
+            List<Integer> s = new ArrayList<>();
+            for(int i=1;i<=n;i++)
+            {
+                if(level%2!=0)
+                {
+                    TreeNode curr=dq.pollFirst();
+                    s.add(curr.val);
+                    if(curr.left!=null) dq.offerLast(curr.left);
+                    if(curr.right!=null) dq.offerLast(curr.right);
+                }
+                else
+                {
+                    TreeNode curr=dq.pollLast();
+                    s.add(curr.val);
+                    if(curr.right!=null) dq.offerFirst(curr.right);
+                    if(curr.left!=null) dq.offerFirst(curr.left);
+                }
+            }
+            out.add(s);
+            level++;
+        }
+        return out;
+    }
+}
