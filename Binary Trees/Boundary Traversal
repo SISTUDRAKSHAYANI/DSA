@@ -1,0 +1,118 @@
+# 216. Boundary Traversal of Binary Tree
+
+## Problem
+Given the root of a binary tree, perform the boundary traversal of the tree in an anticlockwise direction, starting from the root.
+
+The boundary traversal consists of:
+1. Root node.
+2. Left boundary (excluding leaf nodes).
+3. All leaf nodes from left to right.
+4. Right boundary in reverse order (excluding leaf nodes).
+
+## Approach: Tree Traversal (DFS)
+
+1. If the root is `null`, return an empty list.
+2. Add the root node to the result.
+3. **Left Boundary:**
+   - Start from the root's left child.
+   - Prefer the left child; if unavailable, move to the right child.
+   - Add only non-leaf nodes.
+4. **Leaf Nodes:**
+   - Traverse the entire tree using DFS.
+   - Add all leaf nodes from left to right.
+5. **Right Boundary:**
+   - Start from the root's right child.
+   - Prefer the right child; if unavailable, move to the left child.
+   - Add only non-leaf nodes.
+   - Add these nodes in reverse order.
+6. Return the final boundary traversal.
+
+## Key Concepts
+- **DFS:** Used to traverse the tree and collect leaf nodes.
+- **Left Boundary:** Top-to-bottom traversal.
+- **Leaf Nodes:** Nodes having no left and right children.
+- **Right Boundary:** Bottom-to-top traversal.
+- **Edge Case:** If the root itself is a leaf node, add it only once.
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited at most a constant number of times.
+
+
+###Solution
+
+import java.util.*;
+
+class Solution {
+    
+    // Helper function to check if a node is a leaf
+    private boolean isLeaf(TreeNode node) {
+        return node.left == null && node.right == null;
+    }
+
+    // 1. Add left boundary (excluding leaves)
+    private void addLeftBoundary(TreeNode root, List<Integer> res) {
+        TreeNode curr = root.left;
+        while (curr != null) {
+            if (!isLeaf(curr)) {
+                res.add(curr.data);
+            }
+            if (curr.left != null) {
+                curr = curr.left;
+            } else {
+                curr = curr.right;
+            }
+        }
+    }
+
+    // 2. Add all leaf nodes from left to right
+    private void addLeaves(TreeNode root, List<Integer> res) {
+        if (root == null) return;
+        
+        if (isLeaf(root)) {
+            res.add(root.data);
+            return;
+        }
+        addLeaves(root.left, res);
+        addLeaves(root.right, res);
+    }
+
+    // 3. Add right boundary in reverse order (excluding leaves)
+    private void addRightBoundary(TreeNode root, List<Integer> res) {
+        TreeNode curr = root.right;
+        List<Integer> temp = new ArrayList<>();
+        
+        while (curr != null) {
+            if (!isLeaf(curr)) {
+                temp.add(curr.data);
+            }
+            if (curr.right != null) {
+                curr = curr.right;
+            } else {
+                curr = curr.left;
+            }
+        }
+        
+        // Add in reverse order
+        for (int i = temp.size() - 1; i >= 0; i--) {
+            res.add(temp.get(i));
+        }
+    }
+
+    public List<Integer> boundary(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        if (root == null) return res;
+
+        // Add root if it's not a leaf node
+        if (!isLeaf(root)) {
+            res.add(root.data);
+        }
+
+        addLeftBoundary(root, res);
+        addLeaves(root, res);
+        addRightBoundary(root, res);
+
+        return res;
+    }
+}
+
+- **Space Complexity:** O(H) – Auxiliary recursion stack space, where H is the height of the tree. Worst case: O(N).
