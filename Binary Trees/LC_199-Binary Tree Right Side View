@@ -1,0 +1,50 @@
+# 199. Binary Tree Right Side View
+
+## Problem
+Given the root of a binary tree, imagine yourself standing on the right side of it. Return the values of the nodes that are visible from top to bottom.
+
+## Approach: Breadth First Search (BFS)
+
+1. If the root is `null`, return an empty list.
+2. Create a Queue and insert the root node.
+3. While the queue is not empty:
+   - Get the current queue size to determine the number of nodes at that level.
+   - Process exactly that many nodes.
+   - Add each node's left and right children to the queue if they are not `null`.
+   - Add the last node's value at that level to the result list.
+4. Repeat until all levels are processed.
+5. Return the result list.
+
+## Key Concepts
+- **BFS:** Traverses the tree level by level.
+- **Queue:** Follows FIFO (First In, First Out) order.
+- **Level Order Traversal:** Processes all nodes at each level before moving to the next level.
+- **Right Side View:** The last node at each level when traversing from left to right.
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited exactly once.
+- **Space Complexity:** O(N) – Queue may store up to O(N) nodes in the worst case.
+
+###Solution
+
+class Solution {
+    public List<Integer> rightSideView(TreeNode root) {
+        Queue<TreeNode> q= new LinkedList<>();
+        List<Integer> ans = new ArrayList<>();
+        if(root==null) return ans;
+        q.offer(root);
+        TreeNode first=null;
+        while(!q.isEmpty())
+        {
+            int n=q.size();
+            while(n-->0)
+            {
+                first=q.poll();
+                if(first.left!=null) q.offer(first.left);
+                if(first.right!=null) q.offer(first.right);
+            }
+            ans.add(first.val);
+        }
+       return ans;
+    }
+}
