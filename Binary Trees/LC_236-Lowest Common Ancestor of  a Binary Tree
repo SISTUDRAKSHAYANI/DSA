@@ -1,0 +1,46 @@
+# 236. Lowest Common Ancestor of a Binary Tree
+
+## Problem
+Given a binary tree, find the lowest common ancestor (LCA) of two given nodes `p` and `q`.
+
+The lowest common ancestor is defined as the lowest node in the tree that has both `p` and `q` as descendants. A node can be a descendant of itself.
+
+## Approach: Recursion (DFS)
+
+1. If the current node is `null`, return `null`.
+2. If the current node is equal to `p` or `q`, return the current node.
+3. Recursively search for `p` and `q` in the left subtree.
+4. Recursively search for `p` and `q` in the right subtree.
+5. If both left and right recursive calls return non-null nodes, the current node is the Lowest Common Ancestor.
+6. If only the left subtree returns a non-null node, return the left result.
+7. If only the right subtree returns a non-null node, return the right result.
+8. If both return `null`, return `null`.
+
+## Key Concepts
+- **DFS:** Searches the tree recursively.
+- **Recursion:** Explores the left and right subtrees.
+- **Lowest Common Ancestor:** The deepest node that is an ancestor of both given nodes.
+- If `p` and `q` are present in different subtrees, their LCA is the current node.
+- If one node is an ancestor of the other, that ancestor is the LCA.
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited at most once.
+- **Space Complexity:** O(H) – Recursion stack space, where H is the height of the tree. Worst case: O(N).
+
+###Solution
+
+class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if(root==null) return root;
+        if(root == p || root == q) return root;
+        TreeNode left = lowestCommonAncestor(root.left, p, q);
+        TreeNode right = lowestCommonAncestor(root.right, p, q);
+        if(left != null && right != null)
+            return root;
+
+        if(left != null)
+            return left;
+
+        return right;
+    }
+}
