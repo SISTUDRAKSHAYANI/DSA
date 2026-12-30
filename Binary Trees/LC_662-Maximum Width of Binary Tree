@@ -1,0 +1,70 @@
+# 662. Maximum Width of Binary Tree
+
+## Problem
+Given the root of a binary tree, return the maximum width of the given tree.
+
+The width of a level is the length between the leftmost and rightmost non-null nodes, including the null nodes in between.
+
+## Approach: Breadth First Search (BFS)
+
+1. If the root is `null`, return `0`.
+2. Use a Queue to store pairs of nodes and their position indices.
+3. Assign index `0` to the root node.
+4. For every level:
+   - Get the current queue size.
+   - Store the index of the first node as the starting index.
+   - Normalize each node's index by subtracting the starting index to avoid unnecessarily large index values.
+   - Calculate the left child's index as `2 * index + 1`.
+   - Calculate the right child's index as `2 * index + 2`.
+   - Calculate the width of the current level using the first and last node indices.
+5. Update the maximum width after processing each level.
+6. Return the maximum width.
+
+## Key Concepts
+- **BFS:** Processes the tree level by level.
+- **Queue:** Stores nodes along with their position indices.
+- **Indexing:** Assigns positions to nodes as if the tree were a complete binary tree.
+- **Normalization:** Reduces index values to prevent integer overflow.
+- **Width:** Last node index - First node index + 1.
+
+## Complexity Analysis
+- **Time Complexity:** O(N) – Every node is visited exactly once.
+- **Space Complexity:** O(N) – Queue may store up to O(N) nodes in the worst case.
+
+##Solution
+
+class Pair{
+    TreeNode node;
+    int index;
+    Pair(TreeNode node,int index)
+    {
+        this.node=node;
+        this.index=index;
+    }
+ }
+class Solution {
+    public int widthOfBinaryTree(TreeNode root) {
+        if(root==null) return 0;
+        Queue<Pair> queue=new LinkedList<>();
+        queue.add(new Pair(root,0));
+        int maxWidth=Integer.MIN_VALUE;
+        while(!queue.isEmpty())
+        {
+            int n=queue.size();
+            int min=Integer.MAX_VALUE;
+            int max=Integer.MIN_VALUE;
+            for(int i=0;i<n;i++)
+            {
+                Pair curr=queue.poll();
+                TreeNode currNode = curr.node;
+                int currIndex=curr.index;
+                if(currNode.left!=null) queue.add(new Pair(currNode.left,(currIndex*2)+1));
+                if(currNode.right!=null) queue.add(new Pair(currNode.right,(currIndex*2)+2));
+                min=Math.min(currIndex,min);
+                max=Math.max(currIndex,max);
+            }
+            maxWidth=Math.max(maxWidth,max-min+1);
+        }
+        return maxWidth;
+    }
+}
