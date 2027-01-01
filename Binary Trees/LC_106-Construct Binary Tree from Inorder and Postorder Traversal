@@ -1,0 +1,64 @@
+# 106. Construct Binary Tree from Inorder and Postorder Traversal
+
+## Problem
+Given two integer arrays `inorder` and `postorder`, construct and return the binary tree.
+
+- **Inorder:** Left → Root → Right
+- **Postorder:** Left → Right → Root
+
+Both traversals contain unique values.
+
+## Approach: Recursion (DFS)
+
+1. If the start index is greater than the end index, return `null`.
+2. The last element in postorder is always the root node.
+3. Create a new TreeNode using the current postorder element.
+4. Find the root's position in the inorder array.
+5. All elements to the left of the root in inorder belong to the left subtree.
+6. All elements to the right of the root in inorder belong to the right subtree.
+7. Since postorder visits the root last, process the right subtree first when traversing postorder backwards.
+8. Recursively construct the right subtree.
+9. Recursively construct the left subtree.
+10. Return the constructed root node.
+
+## Key Concepts
+- **Postorder Traversal:** Helps identify the root node from the last element.
+- **Inorder Traversal:** Helps divide the tree into left and right subtrees.
+- **Recursion:** Constructs the left and right subtrees independently.
+- **Reverse Postorder:** Root → Right → Left.
+- **Tree Construction:** Combines both traversal arrays to rebuild the original binary tree.
+
+## Complexity Analysis
+- **Time Complexity:** O(N²) – When the root is searched linearly in the inorder array for every recursive call.
+- **Space Complexity:** O(N) – Recursion stack in the worst case and the constructed tree.
+
+**Optimization:** Using a HashMap to store inorder indices reduces the time complexity to O(N).
+
+##Solution
+
+class Solution {
+    int postIndex;
+
+    public TreeNode buildTree(int[] inorder, int[] postorder) {
+        postIndex = postorder.length - 1;
+        return build(inorder, postorder, 0, inorder.length - 1);
+    }
+
+    public TreeNode build(int[] inorder, int[] postorder, int start, int end) {
+
+        if(start > end) return null;
+
+        TreeNode root = new TreeNode(postorder[postIndex--]);
+
+        int rootIndex = start;
+
+        while(inorder[rootIndex] != root.val) {
+            rootIndex++;
+        }
+
+        root.right = build(inorder, postorder, rootIndex + 1, end);
+        root.left = build(inorder, postorder, start, rootIndex - 1);
+
+        return root;
+    }
+}
